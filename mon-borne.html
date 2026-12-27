@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mon Borne</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self'; img-src 'self' https://shared.akamai.steamstatic.com; connect-src https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icone.png">
+<style>
+@font-face{font-family:Anybody;src:url(anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:Hanken;src:url(hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--nuit:#1b0b33;--nuit2:#2a1150;--a:#ff5a9e;--b:#ffb258;--encre:#210d2c;--txt:#fff4ea;--doux:#d9c3e0}
+*{box-sizing:border-box;min-width:0} [hidden]{display:none!important}
+body{margin:0;min-height:100svh;background:linear-gradient(#3a1662,var(--nuit) 420px) no-repeat var(--nuit);color:var(--txt);font:17px/1.5 Hanken,system-ui,sans-serif}
+h1,h2,.mot{font-family:Anybody,Impact,sans-serif;font-stretch:140%;font-weight:900;line-height:1.05;margin:0;text-wrap:balance} p{margin:0}
+.in{max-width:1000px;margin:auto;padding:0 max(4vw,18px)} header .in{display:flex;align-items:center;gap:14px;padding-block:16px}
+.mot{display:flex;align-items:center;gap:10px;font-size:20px;color:inherit;text-decoration:none;margin-right:auto} .mot img{width:34px;height:34px}
+button,select,input{font:inherit;color:inherit} button{cursor:pointer} :focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:54px;padding:0 24px;border:0;border-radius:15px;font-weight:700;background:#fff;color:#1f1f1f} .btn svg{width:21px;height:21px} .petit{min-height:44px;padding:0 16px;background:#ffffff1c;color:var(--txt);border-radius:12px;border:0;font-weight:650}
+#porte{padding-block:clamp(50px,12vh,130px);display:grid;gap:20px;justify-items:start} #porte h1{font-size:clamp(34px,7vw,64px)} #porte p{max-width:48ch;color:var(--doux);font-size:18px}
+#etat{min-height:1.5em;font-weight:650;color:var(--b)!important;font-size:16px!important}
+.haut{padding-block:18px 22px} .haut h1{font-size:clamp(28px,6vw,46px)} .haut p{color:var(--doux);margin-top:8px}
+.outils{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 8px} .outils input,.outils select{min-height:48px;border-radius:13px;border:1px solid #ffffff38;background:var(--nuit2);padding:0 14px} .outils input{flex:1 1 200px} .outils select{flex:0 1 auto;max-width:100%} @media(max-width:560px){.outils input{flex-basis:100%}.outils select{flex:1 1 0}}
+ul{list-style:none;margin:0;padding:0 0 60px} li{display:grid;grid-template-columns:54px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #ffffff1f}
+.jaq{width:54px;height:72px;border-radius:9px;overflow:hidden;display:grid;place-items:center;font:900 22px Anybody,sans-serif;background:linear-gradient(140deg,var(--a),var(--b));color:var(--encre)} .jaq img{width:100%;height:100%;object-fit:cover;display:block}
+li b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} li span{display:block;color:var(--doux);font-size:15px} li .h{font-weight:700;color:var(--txt);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vide{padding:40px 0 80px;color:var(--doux)}
+</style>
+</head>
+<body>
+<header><div class="in"><a class="mot" href="index.html"><img src="icone.png" alt="">BORNE</a><button class="petit" id="sortir" type="button" hidden>Fermer</button></div></header>
+<main class="in">
+<section id="porte"><h1>Tes jeux dans ta poche</h1><p>Vois les jeux de tes PC, tes heures et ta dernière partie. Connecte-toi avec le même Google que dans Borne.</p><button class="btn" id="entrer" type="button" disabled><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l8 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M47 24.5c0-1.6-.2-3.1-.4-4.5H24v9h12.9c-.6 3-2.3 5.5-4.8 7.2l7.7 6C44.4 38 47 31.8 47 24.5z"/><path fill="#FBBC05" d="M10.5 28.6A14.5 14.5 0 0 1 10.5 19.4l-8-6.2a24 24 0 0 0 0 21.6l8-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.4-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-8 6.2C6.5 42.6 14.6 48 24 48z"/></svg>Continuer avec Google</button><p id="etat" role="status"></p><p>La page lit seulement ce que Borne a rangé dans ton Google. Rien n'est gardé ici : tout s'efface quand tu la fermes.</p></section>
+<section id="jeux" hidden><div class="haut"><h1 id="titre"></h1><p id="total"></p></div><div class="outils"><input type="search" id="cherche" placeholder="Chercher un jeu" aria-label="Chercher un jeu"><select id="pc" aria-label="Choisir un PC"></select><select id="tri" aria-label="Trier"><option value="last">Joués récemment</option><option value="sec">Temps de jeu</option><option value="name">Nom</option></select></div><ul id="liste"></ul><p class="vide" id="vide" hidden></p></section>
+</main>
+<script src="mes-liens.js"></script>
+<script src="mon-borne.js"></script>
+</body>
+</html>
