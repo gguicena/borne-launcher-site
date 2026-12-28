@@ -1,0 +1,18 @@
+// Le rayon « Jeux Borne » : la liste vient du dépôt public, chaque champ est relu et posé comme du texte.
+{
+const BASE='https://raw.githubusercontent.com/gguicena/borne-launcher-site/main/jeux/',$=i=>document.getElementById(i),DROITS={moi:'Créé par Borne',libre:'Partage autorisé par son créateur',accord:'Avec l\'accord du créateur'};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e},txt=(s,n)=>String(s??'').slice(0,n),https=u=>{try{const x=new URL(u);return x.protocol==='https:'?x.href:''}catch{return''}};
+const poids=n=>n>=2**30?(n/2**30).toFixed(1).replace('.',',')+' Go':Math.max(1,Math.round(n/2**20))+' Mo',euros=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+const lire=j=>{if(!j||!/^[a-z0-9-]{1,40}$/.test(j.id)||!Object.hasOwn(DROITS,j.droits)||!j.nom)return null;const prix=Number(j.prix)>0?Number(j.prix):0,achat=https(j.achat);if(prix&&!achat)return null;return{id:j.id,nom:txt(j.nom,60),texte:txt(j.description,600),version:txt(j.version,20),createur:txt(j.createur,60)||'Borne',droits:DROITS[j.droits],prix,achat,ligne:typeof j.enligne==='boolean'?j.enligne:null,date:new Date(j.date),taille:(Array.isArray(j.morceaux)?j.morceaux:[]).reduce((n,p)=>n+(+p.size||0),0),jaq:j.jaquette?`${BASE}${j.id}/jaquette.jpg`:'',fond:j.fond?`${BASE}${j.id}/fond.jpg`:''}};
+const ligne=j=>j.ligne===null?'':j.ligne?'jouable en ligne':'pas en ligne';
+function image(j){const d=el('div','jaq',j.nom[0].toUpperCase());if(j.jaq){const m=new Image;m.alt='';m.loading='lazy';m.onerror=()=>m.replaceWith(j.nom[0].toUpperCase());m.src=j.jaq;d.replaceChildren(m)}return d}
+function fiche(j){$('f-nom').textContent=j.nom;$('f-texte').textContent=j.texte;$('f-fond').hidden=!j.fond;if(j.fond)$('f-fond').src=j.fond;else $('f-fond').removeAttribute('src');
+  $('f-infos').replaceChildren(...[['Prix',j.prix?euros(j.prix):'Gratuit'],['En ligne',j.ligne===null?'':j.ligne?'Oui':'Non'],['Taille',j.taille?poids(j.taille):''],['Version',j.version],['Créateur',j.createur],['Partage',j.prix?'':j.droits],['Ajouté le',isNaN(j.date)?'':j.date.toLocaleDateString('fr-FR')]].filter(x=>x[1]).map(([a,b])=>{const d=el('div');d.append(el('dt','',a),el('dd','',b));return d}));
+  $('f-gratuit').hidden=!!j.prix;$('f-achat').hidden=!j.prix;if(j.prix){$('f-achat').href=j.achat;$('f-achat').textContent=`Acheter pour ${euros(j.prix)}`}$('fiche').showModal()}
+const vide=(t,p,b)=>{const v=el('div','vide');v.append(el('h2','',t),el('p','',p));if(b)v.append(b);$('rayon').replaceChildren(v,...[0,1].map(()=>el('div','creux')))};
+async function charger(){try{const r=await fetch(BASE+'catalogue.json?v='+Math.floor(Date.now()/6e4));if(!r.ok)throw 0;const l=(await r.json()).map(lire).filter(Boolean);$('rayon').removeAttribute('aria-busy');
+  if(!l.length)return vide('Le rayon est encore vide','Le premier jeu n\'est pas encore posé. Il apparaîtra ici et dans l\'appli en même temps.');
+  $('rayon').replaceChildren(...l.map(j=>{const b=el('button','boite');b.type='button';const i=el('div');i.append(el('h2','',j.nom),el('span','',[j.prix?euros(j.prix):'Gratuit',ligne(j)].filter(Boolean).join(', ')));b.append(image(j),i);b.addEventListener('click',()=>fiche(j));return b}));
+  const j=l.find(x=>x.id===location.hash.slice(1));if(j)fiche(j)}catch{$('rayon').removeAttribute('aria-busy');const b=el('button','touche','Réessayer');b.type='button';b.addEventListener('click',charger);vide('La liste n\'a pas chargé','Vérifie ta connexion à internet, puis réessaie.',b)}}
+$('f-fermer').addEventListener('click',()=>$('fiche').close());$('fiche').addEventListener('click',e=>{if(e.target===$('fiche'))$('fiche').close()});charger();
+}

@@ -2,242 +2,26 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Jeux Borne – Télécharge et joue</title>
-<meta name="description" content="Les jeux proposés par Borne. Installe-les directement depuis le launcher.">
+<title>Jeux Borne, à installer depuis l'appli</title>
+<meta name="description" content="Les jeux proposés par Borne : prix, jeu en ligne, taille, et comment les installer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="icone.png">
-<style>
-@font-face{font-family:Anybody;src:url(anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
-@font-face{font-family:Hanken;src:url(hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:dark;--nuit:#1b0b33;--nuit2:#2a1150;--ciel1:#3a1662;--ciel2:#b0347f;--ciel3:#ff7a5e;--ciel4:#ffc06a;--a:#ff5a9e;--b:#ffb258;--encre:#210d2c;--txt:#fff4ea;--doux:#d9c3e0}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--nuit);color:var(--txt);font:17px/1.6 Hanken,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.mot{font-family:Anybody,Impact,sans-serif;font-stretch:145%;font-weight:900;line-height:1.02;margin:0}
-a{color:inherit;text-decoration:none} img{display:block;max-width:100%;height:auto}
-:focus-visible{outline:3px solid var(--b);outline-offset:3px}
-.band{padding:clamp(56px,8vw,100px) max(5vw,18px)} .in{max-width:1240px;margin:auto}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font-weight:750;font-size:17px;text-decoration:none;color:var(--encre);background:linear-gradient(100deg,var(--a),var(--b));border:0;box-shadow:0 10px 28px #0005;cursor:pointer;font-family:inherit;transition:transform .2s}
-.btn:hover{transform:translateY(-2px)}
-header{position:fixed;inset:0 0 auto;z-index:9;padding:14px max(5vw,18px);background:var(--nuit)}
-header .in{display:flex;align-items:center;gap:26px}
-.mot{font-size:20px;display:flex;gap:11px;align-items:center;margin-right:auto}
-.mot svg{height:36px;width:auto}
-header a:not(.mot,.btn){font-weight:650;font-size:16px;padding:10px 0}
-header a:hover{color:var(--b)}
-header .btn{min-height:44px;padding:0 18px;font-size:16px;border-radius:12px;box-shadow:none}
-@media(max-width:760px){header a:not(.mot,.btn){display:none}}
-
-/* Hero */
-.prem{padding-top:clamp(120px,14vw,180px);padding-bottom:60px;background:linear-gradient(var(--ciel1),var(--nuit2))}
-.prem h1{font-size:clamp(32px,5vw,66px)} .prem p{color:var(--doux);margin:16px 0 0;max-width:52ch;font-size:18px}
-
-/* Filtres */
-.filtres{display:flex;gap:10px;flex-wrap:wrap;margin:36px 0 0}
-.tag{padding:8px 18px;border-radius:20px;border:1px solid #ffffff33;background:transparent;color:var(--txt);font:600 15px Hanken,sans-serif;cursor:pointer;transition:background .15s,border-color .15s}
-.tag:hover,.tag.on{background:linear-gradient(100deg,var(--a),var(--b));border-color:transparent;color:var(--encre)}
-
-/* Grille */
-.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;margin-top:40px}
-.carte{border-radius:18px;overflow:hidden;background:var(--nuit2);border:1px solid #ffffff14;transition:transform .2s,box-shadow .2s;cursor:pointer;display:flex;flex-direction:column}
-.carte:hover{transform:translateY(-5px);box-shadow:0 20px 50px #0007}
-.carte .hero-img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#1a0a30}
-.carte .jaquette-wrap{position:relative}
-.carte .hero-img-box{width:100%;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,var(--nuit2),var(--ciel1))}
-.carte .jaq{width:72px;height:96px;border-radius:10px;border:2px solid #ffffff22;object-fit:cover;position:absolute;bottom:-16px;left:16px;box-shadow:0 8px 20px #0007;background:var(--nuit)}
-.carte .infos{padding:28px 16px 16px}
-.carte h3{font-family:Anybody,sans-serif;font-stretch:140%;font-size:17px;font-weight:800;margin:0 0 6px}
-.carte .desc{font-size:14px;color:var(--doux);margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.carte .bas{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
-.carte .taille{font-size:13px;color:var(--doux)}
-.carte .gratuit{font-size:13px;font-weight:700;color:var(--b)}
-.carte .btn-inst{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:10px;font-size:14px;font-weight:700;color:var(--encre);background:linear-gradient(100deg,var(--a),var(--b));border:0;cursor:pointer;font-family:inherit;transition:transform .15s}
-.carte .btn-inst:hover{transform:scale(1.04)}
-.carte .tags-list{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.carte .tag-sm{font-size:12px;padding:3px 10px;border-radius:12px;background:#ffffff14;color:var(--doux)}
-
-/* Vide */
-.vide{text-align:center;padding:80px 20px;color:var(--doux)}
-.vide p{margin-top:12px;font-size:16px}
-
-/* Info banner */
-.info-banner{background:var(--nuit2);border:1px solid #ffffff1a;border-radius:14px;padding:18px 22px;margin-top:36px;display:flex;gap:14px;align-items:flex-start;font-size:15px;color:var(--doux)}
-.info-banner svg{flex:none;margin-top:2px}
-
-/* Modal */
-.modal-bg{position:fixed;inset:0;background:#0009;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
-.modal-bg[hidden]{display:none!important}
-.modal{background:var(--nuit2);border-radius:22px;border:1px solid #ffffff1a;max-width:620px;width:100%;overflow:hidden;box-shadow:0 40px 100px #000a}
-.modal .hero-modal{width:100%;aspect-ratio:16/9;object-fit:cover;background:linear-gradient(135deg,var(--nuit2),var(--ciel1))}
-.modal .body{padding:28px}
-.modal h2{font-family:Anybody,sans-serif;font-stretch:140%;font-size:24px;font-weight:900;margin:0 0 10px}
-.modal .desc-full{color:var(--doux);margin:0 0 20px;line-height:1.6}
-.modal .meta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:20px;font-size:14px;color:var(--doux)}
-.modal .meta span b{color:var(--txt);display:block}
-.modal .actions{display:flex;gap:12px;flex-wrap:wrap}
-.modal .fermer{background:transparent;border:1px solid #ffffff33;color:var(--txt);padding:11px 18px;border-radius:10px;font:600 15px Hanken,sans-serif;cursor:pointer}
-.modal .fermer:hover{border-color:#fff}
-
-footer{background:var(--nuit);padding:34px max(5vw,18px);color:var(--doux);font-size:15px}
-footer .in{display:flex;gap:16px 40px;flex-wrap:wrap;justify-content:space-between}
-
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+<meta name="theme-color" content="#2a0f42">
+<meta property="og:title" content="Jeux Borne, à installer depuis l'appli"><meta property="og:description" content="Les jeux proposés par Borne : prix, jeu en ligne, taille, et comment les installer."><meta property="og:image" content="https://borne-launcher.pages.dev/accueil.webp">
+<link rel="icon" href="/icone.png">
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="corps" x2="1" y2="1"><stop stop-color="#ff4f9a"/><stop offset=".55" stop-color="#ff7d6b"/><stop offset="1" stop-color="#ffb552"/></linearGradient>
-<linearGradient id="cote" x2="0" y2="1"><stop stop-color="#a32468"/><stop offset="1" stop-color="#7a2a55"/></linearGradient>
-<linearGradient id="vitre" x2="0" y2="1"><stop stop-color="#2a1150"/><stop offset=".55" stop-color="#9a2f7c"/><stop offset="1" stop-color="#ff7b66"/></linearGradient>
-<linearGradient id="sol" x2="0" y2="1"><stop stop-color="#fff0a8"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient>
-<symbol id="logo" viewBox="0 0 100 120"><path d="M18 4h64a7 7 0 0 1 7 7v13l-6 5v41l9 12v30a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5V82l9-12V29l-6-5V11a7 7 0 0 1 7-7z" fill="url(#corps)"/><path d="M22 11h56v9H22z" fill="#fff3dc"/><g clip-path="url(#ec)"><path d="M25 32h50v33H25z" fill="url(#vitre)"/><circle cx="50" cy="52" r="13" fill="url(#sol)"/><path d="M25 57h50v8H25z" fill="#3b1257"/></g><path d="M17 73h66l7 11H10z" fill="#2b0f45"/><path d="M34 79v-8" stroke="#fff3dc" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="69" r="4.500" fill="#fff3dc"/><circle cx="58" cy="79" r="3.200" fill="#ff5a9e"/><circle cx="67" cy="77.500" r="3.200" fill="#ffd36b"/><circle cx="76" cy="79" r="3.200" fill="#5fe0c8"/></symbol>
-<clipPath id="ec"><path d="M25 32h50v33H25z"/></clipPath>
-</defs></svg>
-
-<header id="haut"><div class="in">
-  <a class="mot" href="index.html"><svg viewBox="0 0 100 120" aria-hidden="true"><use href="#logo"/></svg>BORNE</a>
-  <a href="index.html#mods">Mods</a>
-  <a href="index.html#amis">Amis</a>
-  <a href="index.html#prix">Prix</a>
-  <a href="jeux.html" aria-current="page" style="color:var(--b)">Jeux Borne</a>
-  <a class="btn" href="index.html#telecharger">Télécharger</a>
-</div></header>
-
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="logo" viewBox="0 0 100 120"><path d="M18 4h64a7 7 0 0 1 7 7v13l-6 5v41l9 12v30a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5V82l9-12V29l-6-5V11a7 7 0 0 1 7-7z" fill="#ff5c93"/><path d="M22 11h56v9H22z" fill="#fff0dc"/><path d="M25 32h50v33H25z" fill="#2a0f42"/><path d="M37 58a13 13 0 0 1 26 0z" fill="#ffd166"/><path d="M25 58h50v7H25z" fill="#ffa547"/><path d="M17 73h66l7 11H10z" fill="#2a0f42"/><path d="M34 79v-8" stroke="#fff0dc" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="69" r="4.5" fill="#fff0dc"/><circle cx="58" cy="79" r="3.2" fill="#ff5c93"/><circle cx="67" cy="77.5" r="3.2" fill="#ffd166"/><circle cx="76" cy="79" r="3.2" fill="#5fe0c8"/><path d="M34 94h12v14H34zM54 94h12v14H54z" fill="#2a0f42"/><path d="M38 99h4M58 99h4" stroke="#ffd166" stroke-width="1.8" stroke-linecap="round"/></symbol></defs></svg>
+<header class="barre"><div class="in"><a class="mot" href="index.html#accueil"><svg aria-hidden="true"><use href="#logo"/></svg>BORNE</a><a href="jeux.html" aria-current="page">Jeux Borne</a><a href="index.html#gta6">GTA VI</a><a href="index.html#questions">Questions</a><a href="index.html#soutenir" class="arg" hidden>Soutenir</a><a href="mon-borne.html">Mon compte</a><a class="touche" href="index.html#telecharger">Télécharger</a></div></header>
 <main>
-<section class="band prem">
-  <div class="in">
-    <h1>Jeux proposés par Borne</h1>
-    <p>Des jeux gratuits choisis pour toi. Ouvre Borne, page « Jeux Borne », et clique sur Installer.</p>
-    <div class="filtres" id="filtres">
-      <button class="tag on" data-tag="">Tous</button>
-    </div>
-  </div>
-</section>
-
-<section class="band" style="padding-top:0">
-  <div class="in">
-    <div class="info-banner">
-      <svg width="20" height="20" fill="none" stroke="var(--b)" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-      <div>Ici, seulement des jeux gratuits ou publiés avec l'accord de leur créateur.</div>
-    </div>
-    <div class="grille" id="grille">
-      <div class="vide" id="chargement"><p>Chargement…</p></div>
-    </div>
-  </div>
-</section>
+<section class="titre"><div class="in"><h1>Jeux Borne</h1><p>Les jeux de Borne, et ceux que leurs créateurs acceptent de partager. Ils s'installent depuis l'appli.</p></div></section>
+<section class="part"><div class="in"><div class="rayon" id="rayon" aria-busy="true"><div class="creux"></div><div class="creux"></div><div class="creux"></div><div class="creux"></div></div></div></section>
+<div class="pub" hidden></div>
 </main>
-
-<div class="modal-bg" id="modal-bg" hidden role="dialog" aria-modal="true" aria-labelledby="modal-titre">
-  <div class="modal">
-    <img class="hero-modal" id="modal-hero" src="" alt="">
-    <div class="body">
-      <h2 id="modal-titre"></h2>
-      <div class="meta" id="modal-meta"></div>
-      <p class="desc-full" id="modal-desc"></p>
-      <div class="actions">
-        <button class="btn" id="modal-borne">Avoir Borne</button>
-        <button class="fermer" id="modal-fermer">Fermer</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<footer><div class="in"><p>© 2026 Borne. Gratuit et sans compte.</p><div><a href="index.html">Accueil</a></div></div></footer>
-
-<script>
-const BASE = 'https://raw.githubusercontent.com/gguicena/borne-launcher-site/main/jeux/', CATALOGUE_URL = BASE + 'catalogue.json';
-const DROITS = { moi: 'Créé par Borne', libre: 'Gratuit et libre de partage', accord: 'Avec l’accord du créateur' }, poids = n => n > 1e9 ? (n / 2 ** 30).toFixed(1).replace('.', ',') + ' Go' : Math.max(1, Math.round(n / 2 ** 20)) + ' Mo';
-let tous = [], tagActif = '';
-const net = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-
-async function charger() {
-  try {
-    const r = await fetch(CATALOGUE_URL + '?v=' + Date.now());
-    tous = (await r.json()).filter(j => /^[a-z0-9-]+$/.test(j.id) && DROITS[j.droits]).map(j => ({ id: j.id, nom: net(j.nom), description: net(j.description), version: net(j.version), date: net(j.date), createur: net(j.createur), accord: DROITS[j.droits], taille: poids((j.morceaux || []).reduce((n, p) => n + (+p.size || 0), 0)), jaquette: j.jaquette ? BASE + j.id + '/jaquette.jpg' : '', hero: j.fond ? BASE + j.id + '/fond.jpg' : '', tags: [] }));
-    rendreTags();
-    rendreCarte(tous);
-  } catch(e) {
-    document.getElementById('chargement').innerHTML = '<p>Impossible de charger le catalogue.</p>';
-  }
-}
-
-function rendreTags() {
-  const tags = [...new Set(tous.flatMap(j => j.tags || []))].sort();
-  const f = document.getElementById('filtres');
-  tags.forEach(t => {
-    const b = document.createElement('button');
-    b.className = 'tag'; b.dataset.tag = t; b.textContent = t;
-    b.addEventListener('click', () => filtrer(t, b));
-    f.appendChild(b);
-  });
-  document.querySelectorAll('.tag[data-tag=""]')[0].addEventListener('click', () => filtrer('', document.querySelectorAll('.tag[data-tag=""]')[0]));
-}
-
-function filtrer(tag, btn) {
-  tagActif = tag;
-  document.querySelectorAll('.tag').forEach(b => b.classList.remove('on'));
-  btn.classList.add('on');
-  const liste = tag ? tous.filter(j => (j.tags||[]).includes(tag)) : tous;
-  rendreCarte(liste);
-}
-
-function rendreCarte(liste) {
-  const g = document.getElementById('grille');
-  if (!liste.length) { g.innerHTML = '<div class="vide"><p>Aucun jeu pour l\'instant. Reviens bientôt.</p></div>'; return; }
-  g.innerHTML = '';
-  liste.forEach(jeu => {
-    const c = document.createElement('div');
-    c.className = 'carte';
-    c.innerHTML = `
-      <div class="jaquette-wrap">
-        <div class="hero-img-box"><img class="hero-img" src="${jeu.hero||''}" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-        ${jeu.jaquette ? `<img class="jaq" src="${jeu.jaquette}" alt="Jaquette de ${jeu.nom}" loading="lazy">` : ''}
-      </div>
-      <div class="infos">
-        ${(jeu.tags||[]).length ? `<div class="tags-list">${jeu.tags.map(t=>`<span class="tag-sm">${t}</span>`).join('')}</div>` : ''}
-        <h3>${jeu.nom}</h3>
-        <p class="desc">${jeu.description||''}</p>
-        <div class="bas">
-          <span class="taille">${jeu.taille||''}</span>
-          <span class="gratuit">${jeu.accord}</span>
-          <button class="btn-inst" data-id="${jeu.id}">
-            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>
-            Avoir Borne
-          </button>
-        </div>
-      </div>`;
-    c.querySelector('.btn-inst').addEventListener('click', e => { e.stopPropagation(); ouvrirDansborne(jeu); });
-    c.addEventListener('click', () => ouvrirModal(jeu));
-    g.appendChild(c);
-  });
-}
-
-function ouvrirDansborne(jeu) {
-  // Les jeux s'installent depuis Borne
-  window.location.href = 'index.html#telecharger';
-}
-
-function ouvrirModal(jeu) {
-  document.getElementById('modal-hero').src = jeu.hero || '';
-  document.getElementById('modal-hero').alt = jeu.nom;
-  document.getElementById('modal-titre').innerHTML = jeu.nom;
-  document.getElementById('modal-desc').innerHTML = jeu.description || '';
-  document.getElementById('modal-meta').innerHTML = `
-    <span><b>${jeu.taille||'–'}</b>Taille</span>
-    <span><b>${jeu.version||'–'}</b>Version</span>
-    <span><b>${jeu.createur || 'Borne'}</b>Créateur</span>
-    <span><b>${new Date(jeu.date||Date.now()).toLocaleDateString('fr-FR')}</b>Ajouté le</span>`;
-  document.getElementById('modal-borne').onclick = () => { ouvrirDansborne(jeu); fermerModal(); };
-  document.getElementById('modal-bg').hidden = false;
-  document.getElementById('modal-fermer').focus();
-}
-
-function fermerModal() { document.getElementById('modal-bg').hidden = true; }
-document.getElementById('modal-fermer').addEventListener('click', fermerModal);
-document.getElementById('modal-bg').addEventListener('click', e => { if(e.target === document.getElementById('modal-bg')) fermerModal(); });
-document.addEventListener('keydown', e => { if(e.key === 'Escape') fermerModal(); });
-
-charger();
-</script>
+<dialog id="fiche" aria-labelledby="f-nom"><img class="fond" id="f-fond" alt="" hidden><div class="dedans"><h2 id="f-nom"></h2><p id="f-texte"></p><dl class="fiche" id="f-infos"></dl><div class="pile" id="f-gratuit"><p><b>Pour l'installer :</b> ouvre Borne, page « Jeux Borne », puis Installer.</p><a class="touche" href="index.html#telecharger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Télécharger Borne</a></div><div class="rang"><a class="touche" id="f-achat" rel="noopener" hidden></a><button class="touche claire" id="f-fermer" type="button">Fermer</button></div></div></dialog>
+<footer><div class="in"><p>Borne est un projet indépendant. Les noms et images des jeux appartiennent à leurs éditeurs, qui ne sont pas liés à Borne.</p><a href="index.html#confidentialite">Confidentialité</a><a href="index.html#accueil">Accueil</a></div></footer>
+<script src="mes-liens.js"></script>
+<script src="jeux.js"></script>
+<script src="pub.js"></script>
 </body>
 </html>
