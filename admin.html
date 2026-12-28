@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Admin, Borne</title>
+<meta name="description" content="La page de l'administrateur de Borne.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2a0f42">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https://raw.githubusercontent.com; connect-src http://127.0.0.1:47813; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="Admin, Borne"><meta property="og:description" content="La page de l'administrateur de Borne."><meta property="og:image" content="https://borne-launcher.pages.dev/accueil.webp">
+<link rel="icon" href="/icone.png">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="logo" viewBox="0 0 100 120"><path d="M18 4h64a7 7 0 0 1 7 7v13l-6 5v41l9 12v30a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5V82l9-12V29l-6-5V11a7 7 0 0 1 7-7z" fill="#ff5c93"/><path d="M22 11h56v9H22z" fill="#fff0dc"/><path d="M25 32h50v33H25z" fill="#2a0f42"/><path d="M37 58a13 13 0 0 1 26 0z" fill="#ffd166"/><path d="M25 58h50v7H25z" fill="#ffa547"/><path d="M17 73h66l7 11H10z" fill="#2a0f42"/><path d="M34 79v-8" stroke="#fff0dc" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="69" r="4.5" fill="#fff0dc"/><circle cx="58" cy="79" r="3.2" fill="#ff5c93"/><circle cx="67" cy="77.5" r="3.2" fill="#ffd166"/><circle cx="76" cy="79" r="3.2" fill="#5fe0c8"/><path d="M34 94h12v14H34zM54 94h12v14H54z" fill="#2a0f42"/><path d="M38 99h4M58 99h4" stroke="#ffd166" stroke-width="1.8" stroke-linecap="round"/></symbol></defs></svg>
+<header class="barre"><div class="in"><a class="mot" href="index.html#accueil"><svg aria-hidden="true"><use href="#logo"/></svg>BORNE</a><a href="jeux.html">Jeux Borne</a><a href="index.html#gta6">GTA VI</a><a href="index.html#questions">Questions</a><a href="index.html#soutenir" class="arg" hidden>Soutenir</a><a href="mon-borne.html">Mon compte</a><a class="touche" href="index.html#telecharger">Télécharger</a></div></header>
+<main class="fond-rose" id="porte"><div class="in porte"><div class="pile"><h1>Le bureau du patron</h1><p>Ici, on ajoute et on retire les jeux du site.</p><p>Il n'y a pas de mot de passe : c'est Borne, sur le PC de l'administrateur, qui ouvre la porte. Depuis un autre PC, rien ne s'ouvre.</p></div>
+<div class="carte"><h2>C'est toi, le patron ?</h2><ol class="etapes"><li>Ouvre Borne sur ton PC.</li><li>Clique sur le bouton juste en dessous.</li><li>Dans Borne, réponds « Oui, c'est moi ».</li></ol><button class="touche" id="entrer" type="button">Me connecter avec Borne</button><p id="etat" role="status"></p></div></div></main>
+<main id="zone" hidden><div class="in admin"><div class="tete"><h1>Admin</h1><button class="touche claire" id="sortir" type="button">Me déconnecter</button></div>
+<p id="info" class="info" role="status"></p>
+<div class="envoi" id="envoi" hidden><b id="envoi-t"></b><progress id="barre" max="100" value="0" aria-label="Avancement de l'envoi"></progress><p>Laisse Borne ouvert jusqu'à la fin.</p><button class="touche claire" id="annuler" type="button">Annuler l'envoi</button></div>
+<div class="bureau"><form id="ajout" class="saisie" novalidate><h2>Ajouter un jeu</h2>
+<div class="duo" role="group" aria-label="Prix"><button type="button" data-duo="payant" value="false">Gratuit</button><button type="button" data-duo="payant" value="true">Payant</button></div>
+<div class="prise" id="si-gratuit"><button class="touche claire" id="c-fichier" type="button">Fichier du jeu</button><span id="t-fichier">Rien de choisi</span></div>
+<div class="saisie" id="si-payant" hidden><label>Prix en euros<input id="prix" inputmode="decimal" maxlength="7" placeholder="4,99"></label><label>Page où on l'achète<input id="achat" inputmode="url" maxlength="300" placeholder="https://"></label><p>Le fichier d'un jeu payant n'est pas envoyé : tout le monde pourrait le prendre.</p></div>
+<label>Nom du jeu<input id="nom" maxlength="60" autocomplete="off"></label>
+<div class="duo" role="group" aria-label="Jeu en ligne"><button type="button" data-duo="enligne" value="true">Marche en ligne</button><button type="button" data-duo="enligne" value="false">Ne marche pas en ligne</button></div>
+<div class="prise"><button class="touche claire" id="c-jaquette" type="button">Jaquette</button><span id="t-jaquette">Rien de choisi</span></div>
+<div class="prise"><button class="touche claire" id="c-fond" type="button">Grande image</button><span id="t-fond">Rien de choisi</span></div>
+<label>Description<textarea id="description" rows="3" maxlength="600"></textarea></label>
+<label>Version<input id="version" maxlength="20" placeholder="1.0" autocomplete="off"></label>
+<label>D'où vient ce jeu ?<select id="droits"><option value="">Choisis</option><option value="moi">C'est moi qui l'ai créé</option><option value="libre">Gratuit, son créateur autorise le partage</option><option value="accord">Le créateur m'a donné son accord</option></select></label>
+<div class="saisie" id="si-autre" hidden><label>Créateur du jeu<input id="createur" maxlength="60" autocomplete="off"></label><label>Page officielle du jeu<input id="page" inputmode="url" maxlength="300" placeholder="https://"></label></div>
+<button class="touche" id="poster" type="submit">Mettre en ligne</button></form>
+<section><h2>En ligne : <span id="nombre">0</span></h2><ul class="liste" id="liste"></ul><p id="rien">Aucun jeu pour l'instant. Le premier que tu ajoutes arrive ici.</p></section></div></div></main>
+<dialog id="retrait" aria-labelledby="r-nom"><div class="dedans"><h2 id="r-nom"></h2><p>Il quitte la liste et ses fichiers en ligne sont effacés pour de bon. Les joueurs qui l'ont déjà le gardent.</p><div class="rang"><button class="touche" id="r-oui" type="button">Retirer pour de bon</button><button class="touche claire" id="r-non" type="button">Garder</button></div></div></dialog>
+<footer><div class="in"><p>Borne est un projet indépendant. Les noms et images des jeux appartiennent à leurs éditeurs, qui ne sont pas liés à Borne.</p><a href="index.html#confidentialite">Confidentialité</a><a href="index.html#accueil">Accueil</a><a href="admin.html">Admin</a></div></footer>
+<script src="admin.js"></script>
+</body>
+</html>
