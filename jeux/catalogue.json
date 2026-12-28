@@ -1,15 +1,1 @@
-﻿[
-  {
-    "id": "exemple-jeu",
-    "nom": "Nom du jeu",
-    "description": "Une courte description du jeu.",
-    "jaquette": "jeux/exemple-jeu/jaquette.webp",
-    "hero": "jeux/exemple-jeu/hero.webp",
-    "taille": "5 Go",
-    "version": "1.0",
-    "lien": "borne://pack/0000000000000000000000000000000000000000000000000000000000000001",
-    "gratuit": true,
-    "tags": ["action", "aventure"],
-    "date": "2026-12-27"
-  }
-]
+[]

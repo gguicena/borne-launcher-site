@@ -107,7 +107,7 @@ footer .in{display:flex;gap:16px 40px;flex-wrap:wrap;justify-content:space-betwe
 <section class="band prem">
   <div class="in">
     <h1>Jeux proposés par Borne</h1>
-    <p>Installe ces jeux directement depuis le launcher Borne. Téléchargement rapide, installation automatique.</p>
+    <p>Des jeux gratuits choisis pour toi. Ouvre Borne, page « Jeux Borne », et clique sur Installer.</p>
     <div class="filtres" id="filtres">
       <button class="tag on" data-tag="">Tous</button>
     </div>
@@ -118,7 +118,7 @@ footer .in{display:flex;gap:16px 40px;flex-wrap:wrap;justify-content:space-betwe
   <div class="in">
     <div class="info-banner">
       <svg width="20" height="20" fill="none" stroke="var(--b)" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-      <div>Pour installer un jeu, ouvre <b>Borne</b> sur ton PC, va dans l'onglet <b>Jeux Borne</b> et clique sur <b>Installer</b>. Le launcher télécharge et prépare tout automatiquement.</div>
+      <div>Ici, seulement des jeux gratuits ou publiés avec l'accord de leur créateur.</div>
     </div>
     <div class="grille" id="grille">
       <div class="vide" id="chargement"><p>Chargement…</p></div>
@@ -135,7 +135,7 @@ footer .in{display:flex;gap:16px 40px;flex-wrap:wrap;justify-content:space-betwe
       <div class="meta" id="modal-meta"></div>
       <p class="desc-full" id="modal-desc"></p>
       <div class="actions">
-        <button class="btn" id="modal-borne">Ouvrir dans Borne</button>
+        <button class="btn" id="modal-borne">Avoir Borne</button>
         <button class="fermer" id="modal-fermer">Fermer</button>
       </div>
     </div>
@@ -145,13 +145,15 @@ footer .in{display:flex;gap:16px 40px;flex-wrap:wrap;justify-content:space-betwe
 <footer><div class="in"><p>© 2026 Borne. Gratuit et sans compte.</p><div><a href="index.html">Accueil</a></div></div></footer>
 
 <script>
-const CATALOGUE_URL = 'jeux/catalogue.json';
+const BASE = 'https://raw.githubusercontent.com/gguicena/borne-launcher-site/main/jeux/', CATALOGUE_URL = BASE + 'catalogue.json';
+const DROITS = { moi: 'Créé par Borne', libre: 'Gratuit et libre de partage', accord: 'Avec l’accord du créateur' }, poids = n => n > 1e9 ? (n / 2 ** 30).toFixed(1).replace('.', ',') + ' Go' : Math.max(1, Math.round(n / 2 ** 20)) + ' Mo';
 let tous = [], tagActif = '';
+const net = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
 async function charger() {
   try {
     const r = await fetch(CATALOGUE_URL + '?v=' + Date.now());
-    tous = await r.json();
+    tous = (await r.json()).filter(j => /^[a-z0-9-]+$/.test(j.id) && DROITS[j.droits]).map(j => ({ id: j.id, nom: net(j.nom), description: net(j.description), version: net(j.version), date: net(j.date), createur: net(j.createur), accord: DROITS[j.droits], taille: poids((j.morceaux || []).reduce((n, p) => n + (+p.size || 0), 0)), jaquette: j.jaquette ? BASE + j.id + '/jaquette.jpg' : '', hero: j.fond ? BASE + j.id + '/fond.jpg' : '', tags: [] }));
     rendreTags();
     rendreCarte(tous);
   } catch(e) {
@@ -181,7 +183,7 @@ function filtrer(tag, btn) {
 
 function rendreCarte(liste) {
   const g = document.getElementById('grille');
-  if (!liste.length) { g.innerHTML = '<div class="vide"><p>Aucun jeu dans cette catégorie pour l\'instant.</p></div>'; return; }
+  if (!liste.length) { g.innerHTML = '<div class="vide"><p>Aucun jeu pour l\'instant. Reviens bientôt.</p></div>'; return; }
   g.innerHTML = '';
   liste.forEach(jeu => {
     const c = document.createElement('div');
@@ -197,10 +199,10 @@ function rendreCarte(liste) {
         <p class="desc">${jeu.description||''}</p>
         <div class="bas">
           <span class="taille">${jeu.taille||''}</span>
-          <span class="gratuit">${jeu.gratuit ? 'Gratuit' : ''}</span>
+          <span class="gratuit">${jeu.accord}</span>
           <button class="btn-inst" data-id="${jeu.id}">
             <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>
-            Installer
+            Avoir Borne
           </button>
         </div>
       </div>`;
@@ -211,19 +213,19 @@ function rendreCarte(liste) {
 }
 
 function ouvrirDansborne(jeu) {
-  // Ouvre le launcher Borne sur la page d'installation du jeu
-  window.location.href = jeu.lien || `borne://install/${jeu.id}`;
+  // Les jeux s'installent depuis Borne
+  window.location.href = 'index.html#telecharger';
 }
 
 function ouvrirModal(jeu) {
   document.getElementById('modal-hero').src = jeu.hero || '';
   document.getElementById('modal-hero').alt = jeu.nom;
-  document.getElementById('modal-titre').textContent = jeu.nom;
-  document.getElementById('modal-desc').textContent = jeu.description || '';
+  document.getElementById('modal-titre').innerHTML = jeu.nom;
+  document.getElementById('modal-desc').innerHTML = jeu.description || '';
   document.getElementById('modal-meta').innerHTML = `
     <span><b>${jeu.taille||'–'}</b>Taille</span>
     <span><b>${jeu.version||'–'}</b>Version</span>
-    <span><b>${jeu.gratuit ? 'Gratuit' : 'Payant'}</b>Prix</span>
+    <span><b>${jeu.createur || 'Borne'}</b>Créateur</span>
     <span><b>${new Date(jeu.date||Date.now()).toLocaleDateString('fr-FR')}</b>Ajouté le</span>`;
   document.getElementById('modal-borne').onclick = () => { ouvrirDansborne(jeu); fermerModal(); };
   document.getElementById('modal-bg').hidden = false;
