@@ -1,0 +1,35 @@
+{
+ "id": "/manette",
+ "name": "Borne",
+ "short_name": "Borne",
+ "description": "Joue aux jeux de ton PC depuis ton téléphone.",
+ "lang": "fr",
+ "start_url": "/manette",
+ "scope": "/manette",
+ "display": "standalone",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#2a0f42",
+ "theme_color": "#2a0f42",
+ "icons": [
+  {
+   "src": "/appli-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/appli-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/appli-pleine.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

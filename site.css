@@ -92,3 +92,5 @@ dialog{border:0;border-radius:14px;padding:0;width:min(720px,calc(100% - 32px));
 .duo{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--encre);border-radius:var(--r);overflow:hidden} .duo button{min-height:50px;border:0;background:#fffaf2;font-weight:750;cursor:pointer;padding:6px 10px} .duo button+button{border-left:2px solid var(--encre)} .duo button[aria-pressed=true]{background:var(--encre);color:var(--papier)} .duo button:focus-visible{outline-offset:-5px;outline-color:var(--abricot)}
 .prise{display:flex;align-items:center;gap:16px} .prise[hidden]{display:none} .prise .touche{flex:none} .prise span{min-width:0;overflow-wrap:anywhere;color:var(--sourd)}
 .envoi{display:grid;gap:12px;justify-items:start;margin-top:22px;padding:22px;border-radius:14px;background:var(--papier2)} .envoi[hidden]{display:none} .envoi progress{width:100%;height:16px;accent-color:var(--rose)}
+
+#telephone{background:var(--menthe)} #telephone h2{overflow-wrap:break-word}

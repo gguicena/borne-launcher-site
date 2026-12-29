@@ -1,0 +1,8 @@
+// Garde l'appli du téléphone pour qu'elle s'ouvre même avec un mauvais réseau. Le réseau passe toujours en premier : une mise à jour arrive seule.
+const NOM = 'borne-tel-1', L = ["/manette", "/manette.css", "/manette.js", "/manette-lien.js", "/manette-tactile.js", "/manette-appli.js", "/site.css", "/icone.png", "/anybody.woff2", "/hanken.woff2", "/lien/curves-_shortw_utils.js", "/lien/curves-abstract-curve.js", "/lien/curves-abstract-hash-to-curve.js", "/lien/curves-abstract-modular.js", "/lien/curves-abstract-weierstrass.js", "/lien/curves-secp256k1.js", "/lien/curves-utils.js", "/lien/hashes-_md.js", "/lien/hashes-_u64.js", "/lien/hashes-crypto.js", "/lien/hashes-hmac.js", "/lien/hashes-sha2.js", "/lien/hashes-utils.js", "/lien/jsqr.js", "/lien/manette.js", "/lien/rtc.js"];
+self.addEventListener('install', e => e.waitUntil(caches.open(NOM).then(c => c.addAll(L)).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('borne-tel-') && n !== NOM).map(n => caches.delete(n)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {
+  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || !L.includes(u.pathname)) return;
+  e.respondWith((async () => { const c = await caches.open(NOM), old = await c.match(u.pathname), net = fetch(e.request).then(r => { if (r.ok && !r.redirected) c.put(u.pathname, r.clone()); return r; }); if (!old) return net; e.waitUntil(net.catch(() => {})); return Promise.race([net.then(r => r.ok ? r : old).catch(() => old), new Promise(ok => setTimeout(ok, 4000, old))]).then(r => r.clone()); })());
+});

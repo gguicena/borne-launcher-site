@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Borne sur téléphone</title>
+<meta name="description" content="Ton téléphone devient une manette pour jouer sur un PC avec Borne.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#2a0f42">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https://shared.akamai.steamstatic.com; media-src 'self' blob:; connect-src wss://relay.primal.net wss://nos.lol wss://nostr.mom wss://relay.damus.io wss://relay.snort.social; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="Viens jouer avec moi"><meta property="og:description" content="Ouvre ce lien : ton téléphone devient une manette."><meta property="og:image" content="https://borne-launcher.pages.dev/accueil.webp">
+<link rel="icon" href="icone.png">
+<link rel="manifest" href="manette.webmanifest">
+<link rel="apple-touch-icon" href="appli-iphone.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Borne"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="manette.css">
+</head>
+<body class="tel">
+<main id="accueil"><a class="mot" href="./"><img src="icone.png" alt="" width="34" height="34">BORNE</a><div id="carte" role="status"><h1>Un instant</h1><noscript><p>Cette page a besoin de JavaScript.</p></noscript></div></main>
+<div id="jeu" hidden><video id="ecran" playsinline muted></video><audio id="son"></audio><p id="voile" hidden>En attente du jeu</p><div id="manette" aria-label="Manette"></div><button id="ouvre" type="button" aria-label="Menu"><i></i><i></i><i></i></button><p id="note" role="status" hidden></p><div id="edition" hidden><b>Glisse les touches où tu veux</b><button class="touche jaune" id="fini" type="button">Terminé</button><button class="touche claire" id="range" type="button">Remettre</button></div><div id="menu" role="dialog" aria-label="Menu" hidden></div></div>
+<script type="module" src="manette.js"></script>
+</body>
+</html>
