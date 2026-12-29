@@ -16,4 +16,9 @@ document.querySelectorAll('.arg').forEach(x=>x.hidden=!AIDE.length);
 for(const [k,t] of AIDE){const a=document.createElement('a');a.className='touche';a.href=L[k];a.rel=k==='don'?'noopener':'sponsored noopener';a.textContent=t;$('aide').append(a)}
 if(/^[^\s@<>]+@[^\s@<>]+$/.test(L.contact||'')){$('ecrire').hidden=false;$('ecrire').textContent='Une question ? Écris à '+L.contact}
 if(PUB)$('cook').hidden=false;
+// Le fichier Windows ne sert à rien sur un téléphone : là, chaque bouton mène à l'appli du téléphone.
+if(/Android|iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1){
+document.querySelectorAll('.barre .touche,.accroche .touche,#dl').forEach(b=>{const n=b.closest('.barre')?'Installer':'Installer sur mon téléphone';b.href='manette';b.removeAttribute('download');b.lastChild.textContent=n});
+document.querySelector('.accroche small').textContent='Gratuit. Tes jeux tournent sur ton PC, où il faut aussi Borne.';
+document.querySelector('#telecharger p').textContent='Sur ton téléphone, Borne s\'installe depuis le navigateur. Sur ton PC, ouvre ce site et télécharge la version Windows : c\'est lui qui fait tourner les jeux.';$('note').hidden=true}
 }
