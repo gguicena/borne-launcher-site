@@ -1,7 +1,7 @@
 // La page du téléphone : rejoindre une partie avec un lien, ou jouer sur son propre PC. Rien n'est envoyé au site.
 import { Relais, ticket } from './manette-lien.js';
 import { Tactile, STYLES, styleFor, keep } from './manette-tactile.js';
-import { peer, settled, stereo } from './lien/rtc.js';
+import { bilan, peer, settled, stereo } from './lien/rtc.js';
 import { appli, installer, lire, quand, viser } from './manette-appli.js';
 import { padState, padOrders, REST } from './lien/manette.js';
 const $ = s => document.querySelector(s), video = $('#ecran'), son = $('#son'), clean = (s, n) => String(s ?? '').slice(0, n), text = (s, n = 80) => clean(s, n).trim();
@@ -64,9 +64,13 @@ const quality = () => keep.get('telImage', 'normale');
 function join(o) {
   stop(); run = { ...o, id: o.guest ? t.id : o.host.id, x: crypto.randomUUID(), see: !o.guest || o.see }; const title = o.guest ? 'Je te branche sur la partie' : `Je lance ${o.game.name}`; if (!o.back) wait(title, o.guest ? '' : 'Ton PC prépare le jeu.', () => { const r = run; stop(); if (r) relais.to(r.id, { t: 'bye', x: r.x }); o.guest ? door() : home(); });
   const r = run; let n = 0; const go = () => { if (run !== r || r.heard || document.hidden && n) return; if (++n > 7) { stop(); return blocked(o); } relais.to(r.id, o.guest ? { t: 'inv', go: true, s: t.s, x: r.x, name: name(), see: o.see, q: quality() } : { t: 'play', x: r.x, g: o.game.id, q: quality(), m: false, v: 2 }); }; r.ask = setInterval(go, 4000); go();
-  r.max = setTimeout(() => { if (run === r && !r.ever) { stop(); blocked(o); } }, 60000);
+  r.max = setTimeout(() => { if (run === r && !r.ever) rate(r); }, 45000);
 }
-const blocked = o => sorry('La liaison ne passe pas', 'Ce réseau bloque la liaison directe : ça arrive avec le Wi-Fi d’une école et certaines 4G. Mets le PC sur le partage de connexion de ton téléphone, puis réessaie.', touche('Réessayer', () => join(o)), touche('Retour', () => o.guest ? door() : home(), 'claire'));
+/** Le téléphone cache son adresse aux sites. Avec le droit « appareil photo », Chrome la donne au PC, qui peut alors ouvrir le chemin lui-même. */
+const vu = () => navigator.permissions?.query({ name: 'camera' }).then(p => p.state, () => 'prompt') ?? Promise.resolve('prompt');
+const montrer = o => sorry('Encore une étape', 'Ton téléphone cache son adresse, et ton PC ne le trouve pas. Autorise l’appareil photo : je l’éteins aussitôt, rien n’est filmé. Ça permet juste aux deux de se trouver.', touche('Autoriser et réessayer', async () => { try { for (const t of (await navigator.mediaDevices.getUserMedia({ video: true })).getTracks()) t.stop(); join(o); } catch { sorry('Autorisation refusée', 'Touche le cadenas ou les réglages à côté de l’adresse du site, puis Autorisations, et autorise l’appareil photo.', touche('Réessayer', () => join(o)), touche('Retour', () => o.guest ? door() : home(), 'claire')); } }, 'grosse'), touche('Retour', () => o.guest ? door() : home(), 'claire'));
+async function rate(r) { const o = r.guest ? { guest: true, see: r.see } : { host: r.host, game: r.game }, d = r.pc ? await bilan(r.pc).catch(() => '') : 'aucune offre'; if (run !== r) return; relais.to(r.id, { t: 'note', x: r.x, d: `échec ${d} réseau ${navigator.connection?.type || '?'} photo ${await vu()} ${/Android [\d.]+|iPhone OS [\d_]+/.exec(navigator.userAgent)?.[0] || ''} ${/(Chrome|Version|SamsungBrowser)\/\d+/.exec(navigator.userAgent)?.[0] || ''}` }); const p = await vu(); if (run !== r) return; stop(); p !== 'granted' ? montrer(o) : blocked(o); }
+const blocked = o => sorry('La liaison ne passe pas', 'Coupe le VPN ou le bloqueur de pubs du téléphone s’il y en a un. Ce réseau peut aussi bloquer la liaison directe : ça arrive avec le Wi-Fi d’une école et certaines 4G. Mets le PC sur le partage de connexion de ton téléphone, puis réessaie.', touche('Réessayer', () => join(o)), touche('Retour', () => o.guest ? door() : home(), 'claire'));
 function stop() { const r = run; run = null; if (!r) return; clearInterval(r.ask); clearTimeout(r.max); clearTimeout(r.fix); clearInterval(r.look); try { r.pc?.close(); } catch {} pad.release(); $('#menu').hidden = true; $('#jeu').hidden = true; lampe?.release?.().catch(() => {}); lampe = null; }
 /** Coupure : on refait toute la liaison, le jeu reste ouvert sur le PC. */
 function again() { const r = run; if (!r || r.fix) return; note('Liaison coupée, je la refais'); r.fix = setTimeout(() => { if (run !== r) return; const o = r.guest ? { guest: true, see: r.see } : { host: r.host, game: r.game }; const n = (r.tries || 0) + 1; if (n > 6) { stop(); return blocked(o); } join({ ...o, back: true }); run.tries = n; run.playing = r.playing; $('#accueil').hidden = true; $('#jeu').hidden = false; }, 2500); }
@@ -75,7 +79,7 @@ async function offer(sdp) {
     const pc = r.pc = peer(); r.look = setInterval(() => measure(r), 1000);
     pc.ondatachannel = e => { const c = e.channel; if (c.label === 'manette') { r.fast = c; return; } r.keys = c; c.onmessage = m => { let d; try { d = JSON.parse(m.data); } catch { return; } if (d?.hello !== 2) return; r.real = d.pad === true; if (r.guest) r.title = text(d.game); r.hide = d.hide === true; scene(); if (r.real && !r.told) { r.told = true; for (let i = 0; i < 3; i++) state(REST); } }; };
     pc.ontrack = e => { try { e.receiver.jitterBufferTarget = 0; } catch {} (e.track.kind === 'audio' ? son : video).srcObject = new MediaStream([e.track]); };
-    pc.onconnectionstatechange = () => { if (run !== r) return; const s = pc.connectionState; if (s === 'connected') { clearTimeout(r.fix); r.fix = null; r.tries = 0; r.ever = true; clearTimeout(r.max); note(''); ready(r); } if (s === 'disconnected' || s === 'failed') again(); };
+    pc.onconnectionstatechange = () => { if (run !== r) return; const s = pc.connectionState; if (s === 'connected') { clearTimeout(r.fix); r.fix = null; r.tries = 0; r.ever = true; clearTimeout(r.max); note(''); ready(r); } if (s === 'connected' || s === 'failed') bilan(pc).then(d => relais.to(r.id, { t: 'note', x: r.x, d })).catch(() => {}); if (!r.ever) { if (s === 'failed' && (r.bad = (r.bad || 0) + 1) > 1) rate(r); return; } if (s === 'disconnected' || s === 'failed') again(); };
   }
   await r.pc.setRemoteDescription({ type: 'offer', sdp }); const a = await r.pc.createAnswer(); await r.pc.setLocalDescription({ type: 'answer', sdp: stereo(a.sdp) }); await settled(r.pc); if (run === r) relais.to(r.id, { t: 'answer', x: r.x, s: r.pc.localDescription.sdp });
 }

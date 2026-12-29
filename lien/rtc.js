@@ -14,3 +14,9 @@ const fmtp = (sdp, kind, want, add) => { let on = false; const pts = new Set(); 
 export const fast = (sdp, kbps, least = 0) => fmtp(sdp, 'video', /^(H264|H265|VP9|AV1)$/i, `x-google-start-bitrate=${kbps}${least ? `;x-google-min-bitrate=${least}` : ''}`);
 /** Le son du jeu en stéréo et de bonne qualité ; sinon il arrive comme un appel téléphonique. */
 export const stereo = sdp => /;stereo=1/.test(sdp) ? sdp : fmtp(sdp, 'audio', /^opus$/i, 'stereo=1;sprop-stereo=1;maxaveragebitrate=192000');
+/** État d'une liaison en une ligne, sans aucune adresse : combien de chemins de chaque sorte, et ce qui passe dans chaque sens. */
+export const bilan = async pc => {
+  const l = [...(await pc.getStats()).values()], sorte = q => { const a = q.address || q.ip || ''; return `${q.candidateType}${!a || a.endsWith('.local') ? '-caché' : a.includes(':') ? '-6' : ''}${q.protocol === 'tcp' ? '-tcp' : ''}`; }, group = t => { const n = {}; for (const q of l) if (q.type === t) n[sorte(q)] = (n[sorte(q)] || 0) + 1; return Object.entries(n).map(([k, v]) => `${k}:${v}`).join(' ') || 'rien'; };
+  const p = l.filter(q => q.type === 'candidate-pair'), sum = k => p.reduce((n, q) => n + (q[k] || 0), 0), v = l.find(q => /bound-rtp$/.test(q.type) && q.kind === 'video');
+  return `${pc.connectionState}/${pc.iceConnectionState} ici[${group('local-candidate')}] là-bas[${group('remote-candidate')}] demandes ${sum('requestsSent')} réponses ${sum('responsesReceived')} reçues ${sum('requestsReceived')}${v ? ` image ${v.framesEncoded ?? v.framesDecoded ?? 0}` : ''}`;
+};
