@@ -90,8 +90,14 @@ async function enter() {
   const r = run; if (!r) return; r.playing = true; $('#accueil').hidden = true; $('#jeu').hidden = false; $('#jeu').classList.toggle('vue', r.see); pad.use(keep.get('telStyle-' + (r.game?.name || r.title || ''), null) || styleFor(r.game?.name || r.title || '')); video.play().catch(() => {}); son.play().catch(() => {}); scene(); awake();
   try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }); } catch { /* iPhone : pas de plein écran pour une page */ }
 }
+/** Jamais d'écran vide : tant que l'image n'est pas là, on dit pourquoi. */
+function voile() {
+  const r = run, v = $('#voile'); if (!r?.playing) return; const lie = r.pc?.connectionState === 'connected';
+  const m = !lie ? 'Liaison coupée. Je la refais, ton jeu reste ouvert.' : r.see && r.hide ? 'En attente du jeu' : r.see && !video.videoWidth ? 'L’image du PC arrive.' : ''; if (v.textContent !== m) v.textContent = m; v.hidden = !m; v.classList.toggle('plein', !lie || (r.see && r.hide));
+}
+setInterval(voile, 400);
 function note(s) { const n = $('#note'); n.textContent = s; n.hidden = !s; }
-function scene() { const r = run; if (!r) return; $('#voile').hidden = !(r.see && r.hide); if (r.playing && r.guest && r.title && r.style !== r.title) { r.style = r.title; pad.use(keep.get('telStyle-' + r.title, null) || styleFor(r.title)); } }
+function scene() { const r = run; if (!r) return; voile(); if (r.playing && r.guest && r.title && r.style !== r.title) { r.style = r.title; pad.use(keep.get('telStyle-' + r.title, null) || styleFor(r.title)); } }
 
 // ---------- Manette ----------
 let was = REST, sent = 0, order = 0, conv = {};
